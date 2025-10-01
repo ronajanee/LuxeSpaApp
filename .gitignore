@@ -1,0 +1,42 @@
+﻿# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+*.cache
+*.log
+*.pidb
+*.svclog
+*.aps
+*.ilk
+*.pdb
+*.obj
+*.tlog
+*.lastcodeanalysissucceeded
+*.opendb
+*.VC.db
+*.vspx
+*.psess
+*.vsp
+*.vspscc
+
+# Maui
+**/Resources/**/AppIcon/**
+**/Resources/**/Splash/**
+
+# Package management
+*.nupkg
+project.lock.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Rider
+.idea/
+

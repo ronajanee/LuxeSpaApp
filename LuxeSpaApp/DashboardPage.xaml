@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.Maui;assembly=LiveChartsCore.SkiaSharpView.Maui"
+             x:Class="LuxeSpaApp.DashboardPage"
+             BackgroundColor="#111827"
+             NavigationPage.HasNavigationBar="False">
+
+    <ContentPage.Resources>
+        <!-- Card style -->
+        <Style x:Key="CardStyle" TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="#1f2937"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="HasShadow" Value="False"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView BackgroundColor="#111827" Padding="24">
+        <StackLayout Spacing="16">
+            <!-- Admin Welcome Card with purple Dashboard title -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout>
+                    <Label Text="Welcome back, Sir John Doe" FontSize="20" FontAttributes="Bold" TextColor="White"/>
+                    <Label Text="Here is your dashboard overview" FontSize="14" TextColor="#9ca3af"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- Dashboard Cards Grid -->
+            <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto" ColumnSpacing="12" RowSpacing="12">
+                <Frame Style="{StaticResource CardStyle}" Grid.Column="0">
+                    <StackLayout>
+                        <Label Text="Today's Appointments" FontSize="14" TextColor="#9ca3af"/>
+                        <Label Text="12" FontSize="28" FontAttributes="Bold" TextColor="White"/>
+                    </StackLayout>
+                </Frame>
+                <Frame Style="{StaticResource CardStyle}" Grid.Column="1">
+                    <StackLayout>
+                        <Label Text="Total Clients" FontSize="14" TextColor="#9ca3af"/>
+                        <Label Text="248" FontSize="28" FontAttributes="Bold" TextColor="White"/>
+                    </StackLayout>
+                </Frame>
+                <Frame Style="{StaticResource CardStyle}" Grid.Column="2">
+                    <StackLayout>
+                        <Label Text="Revenue" FontSize="14" TextColor="#9ca3af"/>
+                        <Label Text="$1,250" FontSize="28" FontAttributes="Bold" TextColor="White"/>
+                    </StackLayout>
+                </Frame>
+            </Grid>
+
+            <!-- Upcoming Appointments -->
+            <Frame Style="{StaticResource CardStyle}">
+                <StackLayout>
+                    <Label Text="Upcoming Appointments" FontSize="18" FontAttributes="Bold" TextColor="White" Margin="0,0,0,12"/>
+                    <Label Text="10:00 AM - Jane Doe (Massage)" FontSize="14" TextColor="#d1d5db"/>
+                    <Label Text="11:30 AM - John Smith (Facial)" FontSize="14" TextColor="#d1d5db"/>
+                    <Label Text="2:00 PM - Alice Brown (Hair Spa)" FontSize="14" TextColor="#d1d5db"/>
+                </StackLayout>
+            </Frame>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

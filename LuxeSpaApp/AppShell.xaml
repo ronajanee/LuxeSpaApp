@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:LuxeSpaApp"
+       x:Class="LuxeSpaApp.AppShell">
+
+    <ShellContent Route="LoginPage" ContentTemplate="{DataTemplate local:LoginPage}" />
+    <FlyoutItem Title="Dashboard" Icon="cat.png" Route="DashboardPage">
+        <ShellContent Title="Dashboard" ContentTemplate="{DataTemplate local:DashboardPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Appointments" Icon="appointments_icon.png" Route="AppointmentPage">
+        <ShellContent Title="Appointments" ContentTemplate="{DataTemplate local:AppointmentPage}" />
+    </FlyoutItem>
+
+</Shell>

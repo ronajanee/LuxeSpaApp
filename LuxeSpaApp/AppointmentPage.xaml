@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="LuxeSpaApp.AppointmentPage"
+    BackgroundColor="#111827">
+
+    <ContentPage.Resources>
+        <Style x:Key="CardStyle" TargetType="Frame">
+            <Setter Property="BackgroundColor" Value="#1f2937"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="HasShadow" Value="True"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid>
+        <!-- Main Content -->
+        <ScrollView>
+            <VerticalStackLayout Padding="24" Spacing="24">
+                <Label Text="Appointment Management"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center" />
+
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Frame Style="{StaticResource CardStyle}"
+                           Padding="0"
+                           HasShadow="False"
+                           Grid.Column="0">
+                        <Entry x:Name="SearchEntry"
+                               Placeholder="Search appointments..."
+                               PlaceholderColor="LightGray"
+                               TextColor="White"
+                               Margin="12,0"
+                               TextChanged="OnSearchTextChanged"/>
+                    </Frame>
+                    <Button Text="Add Appointment"
+                            BackgroundColor="#4B91FF"
+                            TextColor="White"
+                            CornerRadius="12"
+                            Padding="12,0"
+                            Grid.Column="1"
+                            Clicked="OnAddAppointmentClicked"/>
+                </Grid>
+
+                <CollectionView x:Name="AppointmentsCollectionView"
+                                ItemsSource="{Binding Appointments}">
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="16" VerticalItemSpacing="16" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame Style="{StaticResource CardStyle}">
+                                <VerticalStackLayout Spacing="12">
+                                    <Label Text="{Binding ServiceName}" FontSize="18" FontAttributes="Bold" TextColor="#FFB84B" />
+                                    <Label Text="{Binding CustomerName, StringFormat='Customer: {0}'}" TextColor="White" FontSize="14"/>
+                                    <Label Text="{Binding AppointmentDateTimeString, StringFormat='Date: {0}'}" TextColor="White" FontSize="14"/>
+                                    <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                                        <Button Text="View"
+                                                BackgroundColor="#4B91FF"
+                                                TextColor="White"
+                                                CornerRadius="8"
+                                                Clicked="OnViewDetailsClicked"
+                                                BindingContext="{Binding .}"/>
+                                        <Button Text="Edit" BackgroundColor="#FFC107" TextColor="White" CornerRadius="8" Clicked="OnEditAppointmentClicked" BindingContext="{Binding .}"/>
+                                        <Button Text="Delete" BackgroundColor="#FF4B4B" TextColor="White" CornerRadius="8" Clicked="OnDeleteAppointmentClicked" BindingContext="{Binding .}"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- In-Page View Modal Overlay -->
+        <ContentView x:Name="DetailsModal" IsVisible="False" BackgroundColor="#80000000" 
+                     VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
+            <Frame BackgroundColor="#1f2937" Padding="24" CornerRadius="16" 
+                   HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="320" MinimumHeightRequest="320" HasShadow="True">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Appointment Details" FontSize="20" FontAttributes="Bold" TextColor="#A78BFA" HorizontalOptions="Center"/>
+                    <Label x:Name="IdLabel" TextColor="White"/>
+                    <Label x:Name="CustomerLabel" TextColor="White"/>
+                    <Label x:Name="ServiceLabel" TextColor="White"/>
+                    <Label x:Name="StaffLabel" TextColor="White"/>
+                    <Label x:Name="DateLabel" TextColor="White"/>
+                    <Label x:Name="TimeLabel" TextColor="White"/>
+                    <Label x:Name="StatusLabel" TextColor="#4B91FF"/>
+                    <Button Text="Close" Clicked="OnCloseModalClicked" BackgroundColor="#A78BFA" TextColor="White" CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+        </ContentView>
+
+        <!-- In-Page Edit Modal Overlay -->
+        <ContentView x:Name="EditModal" IsVisible="False" BackgroundColor="#80000000" 
+                     VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
+            <Frame BackgroundColor="#1f2937" Padding="24" CornerRadius="16" 
+                   HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="320" MinimumHeightRequest="320" HasShadow="True">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Edit Appointment" FontSize="20" FontAttributes="Bold" TextColor="#A78BFA" HorizontalOptions="Center"/>
+                    <Label x:Name="EditIdLabel" TextColor="White"/>
+                    <Entry x:Name="EditCustomerEntry" Placeholder="Customer Name" TextColor="White" BackgroundColor="#23263a"/>
+                    <Picker x:Name="EditServicePicker" Title="Service Name" TitleColor="#4B91FF" TextColor="White" BackgroundColor="#23263a">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Massage</x:String>
+                                <x:String>Facial</x:String>
+                                <x:String>Manicure</x:String>
+                                <x:String>Pedicure</x:String>
+                                <x:String>Haircut</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Entry x:Name="EditStaffEntry" Placeholder="Staff Name" TextColor="White" BackgroundColor="#23263a"/>
+                    <DatePicker x:Name="EditDatePicker" TextColor="White" BackgroundColor="#23263a"/>
+                    <TimePicker x:Name="EditTimePicker" TextColor="White" BackgroundColor="#23263a"/>
+                    <Picker x:Name="EditStatusPicker" Title="Status" TitleColor="#4B91FF" TextColor="#4B91FF" BackgroundColor="#23263a">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Confirmed</x:String>
+                                <x:String>Pending</x:String>
+                                <x:String>Cancelled</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Button Text="Save" Clicked="OnSaveEditModalClicked" BackgroundColor="#4B91FF" TextColor="White" CornerRadius="8"/>
+                        <Button Text="Cancel" Clicked="OnCancelEditModalClicked" BackgroundColor="#A78BFA" TextColor="White" CornerRadius="8"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+        </ContentView>
+
+        <!-- In-Page Add Modal Overlay -->
+        <ContentView x:Name="AddModal" IsVisible="False" BackgroundColor="#80000000" 
+                     VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
+            <Frame BackgroundColor="#1f2937" Padding="24" CornerRadius="16" 
+                   HorizontalOptions="Center" VerticalOptions="Center" WidthRequest="320" MinimumHeightRequest="320" HasShadow="True">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Add Appointment" FontSize="20" FontAttributes="Bold" TextColor="#A78BFA" HorizontalOptions="Center"/>
+                    <Entry x:Name="AddCustomerEntry" Placeholder="Customer Name" TextColor="White" BackgroundColor="#23263a"/>
+                    <Picker x:Name="AddServicePicker" Title="Service Name" TitleColor="#4B91FF" TextColor="White" BackgroundColor="#23263a">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Massage</x:String>
+                                <x:String>Facial</x:String>
+                                <x:String>Manicure</x:String>
+                                <x:String>Pedicure</x:String>
+                                <x:String>Haircut</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Entry x:Name="AddStaffEntry" Placeholder="Staff Name" TextColor="White" BackgroundColor="#23263a"/>
+                    <DatePicker x:Name="AddDatePicker" TextColor="White" BackgroundColor="#23263a"/>
+                    <TimePicker x:Name="AddTimePicker" TextColor="White" BackgroundColor="#23263a"/>
+                    <Picker x:Name="AddStatusPicker" Title="Status" TitleColor="#4B91FF" TextColor="#4B91FF" BackgroundColor="#23263a">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Confirmed</x:String>
+                                <x:String>Pending</x:String>
+                                <x:String>Cancelled</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Button Text="Add" Clicked="OnSaveAddModalClicked" BackgroundColor="#4B91FF" TextColor="White" CornerRadius="8"/>
+                        <Button Text="Cancel" Clicked="OnCancelAddModalClicked" BackgroundColor="#A78BFA" TextColor="White" CornerRadius="8"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+        </ContentView>
+    </Grid>
+</ContentPage>

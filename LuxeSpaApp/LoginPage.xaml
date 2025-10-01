@@ -1,0 +1,121 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LuxeSpaApp.LoginPage"
+             BackgroundColor="#0A192F"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid ColumnDefinitions="*,*">
+
+        <!-- Left Side - Branding -->
+        <Grid BackgroundColor="#0A192F"
+              Padding="40"
+              Column="0">
+            <VerticalStackLayout Spacing="20"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center">
+
+                <!-- LuxeSpa Logo/Name -->
+                <Label Text="LuxeSpa"
+                       FontSize="48"
+                       FontFamily="Pacifico"
+                       TextColor="White"
+                       HorizontalOptions="Center" />
+
+                <!-- Accent Line -->
+                <BoxView HeightRequest="2"
+                         WidthRequest="80"
+                         Color="#FF4B91"
+                         HorizontalOptions="Center" />
+
+                <!-- Sub-title -->
+                <Label Text="CRM System"
+                       FontSize="24"
+                       TextColor="White"
+                       HorizontalOptions="Center" />
+
+                <!-- Tagline -->
+                <Label Text="Your wellness, managed with ease"
+                       FontSize="16"
+                       TextColor="LightGray"
+                       HorizontalOptions="Center"
+                       Margin="0,10,0,0" />
+
+                <!-- Small Quote -->
+                <Label Text="&quot;LuxeSpa CRM makes client management effortless.&quot;"
+                       FontSize="13"
+                       TextColor="WhiteSmoke"
+                       FontAttributes="Italic"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,40,0,0" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Right Side - Login Form -->
+        <Grid BackgroundColor="Transparent"
+              Padding="40"
+              Column="1"
+              VerticalOptions="Center"
+              HorizontalOptions="Center">
+
+            <Frame CornerRadius="16"
+                   Padding="30"
+                   BackgroundColor="#1E2333"
+                   HasShadow="True"
+                   WidthRequest="380"
+                   HeightRequest="420">
+
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- Title -->
+                    <Label Text="Welcome Back"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="Sign in to your LuxeSpa account"
+                           FontSize="14"
+                           TextColor="LightGray"
+                           HorizontalOptions="Center" />
+
+                    <!-- Username -->
+                    <Frame CornerRadius="8" Padding="0" HasShadow="False" BorderColor="Transparent">
+                        <Entry x:Name="usernameEntry"
+                               Placeholder="Email or Username"
+                               TextColor="White"
+                               PlaceholderColor="LightGray"
+                               BackgroundColor="#2A2F45"
+                               HeightRequest="50" />
+                    </Frame>
+
+                    <!-- Password -->
+                    <Frame CornerRadius="8" Padding="0" HasShadow="False" BorderColor="Transparent">
+                        <Entry x:Name="passwordEntry"
+                               Placeholder="Password"
+                               IsPassword="True"
+                               TextColor="White"
+                               PlaceholderColor="LightGray"
+                               BackgroundColor="#2A2F45"
+                               HeightRequest="50" />
+                    </Frame>
+
+                    <!-- Sign In Button -->
+                    <Button Text="SIGN IN"
+                            BackgroundColor="#FF4B91"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            HeightRequest="50"
+                            Clicked="OnLoginClicked" />
+
+                    <!-- Footer -->
+                    <Label Text="Don't have an account? Contact Administrator"
+                           FontSize="12"
+                           TextColor="LightGray"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,20,0,0" />
+                </VerticalStackLayout>
+            </Frame>
+        </Grid>
+    </Grid>
+</ContentPage>
